@@ -1,0 +1,31 @@
+kind = "video"
+previewPath = "/"
+title = "Nocturnal Accumulator"
+version = "1.0.0"
+id = "artifacts/nocturnal-accumulator"
+router = "path"
+
+[[integratedSkills]]
+name = "video-js"
+version = "1.0.0"
+
+[[services]]
+localPort = 19731
+name = "web"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/nocturnal-accumulator run dev"
+
+[services.env]
+PORT = "19731"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/nocturnal-accumulator", "run", "build"]
+publicDir = "artifacts/nocturnal-accumulator/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"

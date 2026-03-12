@@ -21,7 +21,8 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 ```text
 artifacts-monorepo/
 ├── artifacts/              # Deployable applications
-│   └── api-server/         # Express API server
+│   ├── api-server/         # Express API server
+│   └── nocturnal-accumulator/  # Animated video (video-js)
 ├── lib/                    # Shared libraries
 │   ├── api-spec/           # OpenAPI spec + Orval codegen config
 │   ├── api-client-react/   # Generated React Query hooks
@@ -61,6 +62,18 @@ Express 5 API server. Routes live in `src/routes/` and use `@workspace/api-zod` 
 - `pnpm --filter @workspace/api-server run dev` — run the dev server
 - `pnpm --filter @workspace/api-server run build` — production esbuild bundle (`dist/index.cjs`)
 - Build bundles an allowlist of deps (express, cors, pg, drizzle-orm, zod, etc.) and externalizes the rest
+
+### `artifacts/nocturnal-accumulator` (`@workspace/nocturnal-accumulator`)
+
+Animated video (video-js artifact) — "Nocturnal Accumulator". A ~35-second looping, phase-based motion graphics piece with 6 accumulative phases: FIELD → BODY → DRIFT → WALL → GATHER → RESOLVE.
+
+- Built with React, Framer Motion, Tailwind CSS
+- Terminal/phosphor green aesthetic shifting through palettes: PHOSPHOR → CHARM → EMBER → NEON_DUSK → SEQUENCER
+- Key visual features: Perlin-driven flow field particles, scanner grid, wave interference, pulse network, TUI dashboard chrome with Unicode box-drawing, scanline effects, kick ring, pressure bands
+- Accumulative design: layers persist and stack, never replace
+- Entry: `src/main.tsx` → `App.tsx` → `VideoTemplate.tsx` → `AccumulatorLayers.tsx`
+- `AccumulatorLayers.tsx` is the main visual component using cross-scene continuity (single persistent layer driven by `currentScene` prop)
+- Preview path: `/`
 
 ### `lib/db` (`@workspace/db`)
 
