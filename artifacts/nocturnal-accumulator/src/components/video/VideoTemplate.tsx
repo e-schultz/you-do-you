@@ -1,4 +1,3 @@
-import { AnimatePresence } from 'framer-motion';
 import { useVideoPlayer } from '@/lib/video/hooks';
 import { AccumulatorLayers } from './AccumulatorLayers';
 
@@ -20,12 +19,6 @@ export default function VideoTemplate() {
 
   return (
     <div className="w-full h-screen overflow-hidden relative bg-black font-mono">
-      {/* 
-        This video uses cross-scene continuity. Instead of wrapping scenes 
-        in AnimatePresence and unmounting them, we have a single persistent 
-        layer component that uses currentScene to drive its internal states 
-        and animations, exactly as requested for the ACCUMULATIVE design.
-      */}
       <AccumulatorLayers currentScene={currentScene} />
     </div>
   );

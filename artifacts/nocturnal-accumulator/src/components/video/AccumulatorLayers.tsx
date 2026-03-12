@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { FlowField } from './FlowField';
 
 const PHASE_NAMES = ["FIELD", "BODY", "DRIFT", "WALL", "GATHER", "RESOLVE", "FADE"];
 
@@ -73,7 +74,13 @@ export function AccumulatorLayers({ currentScene }: { currentScene: number }) {
       animate={{ backgroundColor: p.bg }}
       transition={PALETTE_TRANSITION}
     >
-      <FlowFieldParticles currentScene={currentScene} primary={p.primary} />
+      <FlowField
+        color={p.primary}
+        opacity={isFade ? 0 : 0.6}
+        particleCount={150}
+        noiseScale={0.003}
+        speed={1.2}
+      />
 
       <motion.div
         className="absolute inset-0 pointer-events-none"
@@ -415,59 +422,6 @@ export function AccumulatorLayers({ currentScene }: { currentScene: number }) {
         animate={{ opacity: beat && currentScene >= 1 && !isFade ? 0.05 : 0 }}
         transition={{ duration: 0.1 }}
       />
-    </motion.div>
-  );
-}
-
-function FlowFieldParticles({ currentScene, primary }: { currentScene: number, primary: string }) {
-  const particles = useMemo(() => {
-    const rng = seededRandom(123);
-    return Array.from({ length: 80 }).map((_, i) => ({
-      id: i,
-      x: rng() * 100,
-      y: rng() * 100,
-      size: rng() * 2 + 1,
-      duration: rng() * 10 + 10,
-      delay: rng() * -20,
-      dx1: rng() * 100 - 50,
-      dx2: rng() * 200 - 100,
-      dy1: rng() * 100 - 50,
-      dy2: rng() * 200 - 100,
-    }));
-  }, []);
-
-  return (
-    <motion.div
-      className="absolute inset-0 pointer-events-none"
-      animate={{ opacity: currentScene === 6 ? 0 : 0.6 }}
-      transition={{ duration: 2 }}
-    >
-      {particles.map(pt => (
-        <motion.div
-          key={pt.id}
-          className="absolute rounded-full"
-          style={{
-            left: `${pt.x}vw`,
-            top: `${pt.y}vh`,
-            width: pt.size,
-            height: pt.size,
-          }}
-          animate={{
-            backgroundColor: primary,
-            boxShadow: `0 0 ${pt.size * 2}px ${primary}`,
-            x: [0, pt.dx1, pt.dx2],
-            y: [0, pt.dy1, pt.dy2],
-            opacity: [0, 0.8, 0],
-          }}
-          transition={{
-            x: { duration: pt.duration, delay: pt.delay, repeat: Infinity, ease: "linear" },
-            y: { duration: pt.duration, delay: pt.delay, repeat: Infinity, ease: "linear" },
-            opacity: { duration: pt.duration, delay: pt.delay, repeat: Infinity, ease: "linear" },
-            backgroundColor: PALETTE_TRANSITION,
-            boxShadow: PALETTE_TRANSITION,
-          }}
-        />
-      ))}
     </motion.div>
   );
 }
